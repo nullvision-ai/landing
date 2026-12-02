@@ -449,6 +449,17 @@
     .media:hover video, .brand-demo.is-on .mock { animation: none; }
     .faq details[open] p::after { animation: none; }
   }
+
+  /* seletor de idioma */
+  .lang { display: flex; align-items: center; gap: 2px; }
+  .lang-btn { display: flex; align-items: center; gap: 6px; background: none; border: 1px solid transparent; border-radius: 3px;
+    padding: 5px 7px; font-family: var(--mono); font-size: 11px; color: #777; cursor: pointer; transition: color .15s ease, border-color .15s ease; }
+  .lang-btn svg { width: 18px; height: 13px; border-radius: 2px; display: block; }
+  .lang-btn:hover { color: var(--ink); }
+  .lang-btn[aria-pressed="true"] { color: var(--ink); border-color: #2a2a2a; }
+  .lang-btn:not([aria-pressed="true"]) svg { opacity: .75; }
+  @media (max-width: 640px) { .lang-btn span { display: none; } .lang-btn { padding: 5px; } }
+  @media (max-width: 480px) { header .btn-small { display: none; } }
 </style>
 </head>
 <body>
@@ -467,12 +478,13 @@
       </svg>
       <span class="wordmark">null<span>vision</span></span>
     </a>
-    <span class="status" aria-hidden="true"><i></i>render em andamento</span>
+    <span class="status" aria-hidden="true" data-i18n="status"><i></i>render em andamento</span>
     <nav aria-label="Seções">
-      <a class="nav-link" href="#trabalhos">/trabalhos</a>
-      <a class="nav-link" href="#como-funciona">/como-funciona</a>
-      <a class="nav-link" href="#identidade">/identidade</a>
-      <a class="btn btn-primary btn-small" data-wa="cabecalho" href="#">falar no whatsapp</a>
+      <a class="nav-link" href="#trabalhos" data-i18n="nav1">/trabalhos</a>
+      <a class="nav-link" href="#como-funciona" data-i18n="nav2">/como-funciona</a>
+      <a class="nav-link" href="#identidade" data-i18n="nav3">/identidade</a>
+      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" class="lang-btn" data-lang="pt" lang="pt" aria-label="Português" aria-pressed="true"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.6 18.4 7 10 12.4 1.6 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/></svg><span>PT</span></button><button type="button" class="lang-btn" data-lang="en" lang="en" aria-label="English" aria-pressed="false"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><rect y="0" width="20" height="1.08" fill="#b22234"/><rect y="2" width="20" height="1.08" fill="#b22234"/><rect y="4" width="20" height="1.08" fill="#b22234"/><rect y="6" width="20" height="1.08" fill="#b22234"/><rect y="8" width="20" height="1.08" fill="#b22234"/><rect y="10" width="20" height="1.08" fill="#b22234"/><rect y="12" width="20" height="1.08" fill="#b22234"/><rect width="9" height="7.6" fill="#3c3b6e"/></svg><span>EN</span></button><button type="button" class="lang-btn" data-lang="es" lang="es" aria-label="Español" aria-pressed="false"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#c60b1e"/><rect y="3.5" width="20" height="7" fill="#ffc400"/></svg><span>ES</span></button></div>
+      <a class="btn btn-primary btn-small" data-wa="cabecalho" href="#" data-i18n="wa">falar no whatsapp</a>
     </nav>
   </div>
 </header>
@@ -763,156 +775,156 @@
   noise(t, .22); codeField(t, .07, t * 34);</pre>
     </div>
 
-    <p class="label"><span class="dot">&gt;</span> <span id="typed">estúdio de vídeo e design</span><span class="caret"></span></p>
-    <h1 class="glitch" id="titulo"><span class="g-base">o que você imagina, <strong>pronto pra tela.</strong></span></h1>
-    <p class="hero-sub">vídeo, 3D, animação e design para marcas. feitos com IA e código, sem equipe de filmagem e sem locação, em dias.</p>
+    <p class="label"><span class="dot">&gt;</span> <span id="typed" data-i18n="typed">estúdio de vídeo e design</span><span class="caret"></span></p>
+    <h1 class="glitch" id="titulo"><span class="g-base" data-i18n="h1">o que você imagina, <strong>pronto pra tela.</strong></span></h1>
+    <p class="hero-sub" data-i18n="hsub">vídeo, 3D, animação e design para marcas. feitos com IA e código, sem equipe de filmagem e sem locação, em dias.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" data-wa="topo" href="#">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
-        falar no whatsapp
+        <span data-i18n="wa">falar no whatsapp</span>
       </a>
-      <a class="btn btn-ghost" href="#trabalhos">ver trabalhos ↓</a>
+      <a class="btn btn-ghost" href="#trabalhos" data-i18n="ver">ver trabalhos ↓</a>
     </div>
 
     <div class="reel" aria-label="Trechos de trabalhos da nullvision">
-      <figure class="media"><span class="tag"><span class="dot">◉</span> render_03 · arquitetura</span><video data-src="assets/v/hero-a.mp4" poster="assets/v/hero-a.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
-      <figure class="media"><span class="tag"><span class="dot">◉</span> render_06 · veículo</span><video data-src="assets/v/hero-b.mp4" poster="assets/v/hero-b.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
-      <figure class="media"><span class="tag"><span class="dot">◉</span> render_04 · ação</span><video data-src="assets/v/hero-c.mp4" poster="assets/v/hero-c.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
+      <figure class="media"><span class="tag" data-i18n="tg_a3"><span class="dot">◉</span> render_03 · arquitetura</span><video data-src="assets/v/hero-a.mp4" poster="assets/v/hero-a.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
+      <figure class="media"><span class="tag" data-i18n="tg_v6"><span class="dot">◉</span> render_06 · veículo</span><video data-src="assets/v/hero-b.mp4" poster="assets/v/hero-b.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
+      <figure class="media"><span class="tag" data-i18n="tg_a4"><span class="dot">◉</span> render_04 · ação</span><video data-src="assets/v/hero-c.mp4" poster="assets/v/hero-c.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
     </div>
   </div>
 
   <section id="trabalhos">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label"><span class="dot">//</span> o que você precisa?</p>
-        <h2 data-scramble>escolha pelo que você quer resolver.</h2>
-        <p>cada vídeo abaixo foi feito sem câmera. clique no que mais parece com o seu caso e a conversa já começa por ele.</p>
+        <p class="label" data-i18n="lb_need"><span class="dot">//</span> o que você precisa?</p>
+        <h2 data-scramble data-i18n="h_need">escolha pelo que você quer resolver.</h2>
+        <p data-i18n="p_need">cada vídeo abaixo foi feito sem câmera. clique no que mais parece com o seu caso e a conversa já começa por ele.</p>
       </div>
 
       <div class="needs">
 
         <article class="need">
-          <div class="media"><span class="tag"><span class="dot">◉</span> render_01 · arquitetura</span><video data-src="assets/v/need-imovel.mp4" poster="assets/v/need-imovel.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="media"><span class="tag" data-i18n="tg_1"><span class="dot">◉</span> render_01 · arquitetura</span><video data-src="assets/v/need-imovel.mp4" poster="assets/v/need-imovel.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
           <div class="need-body">
-            <h3>empreendimento na planta</h3>
-            <p>o terreno vira obra e a obra vira casa pronta. o comprador vê o que ainda não existe.</p>
-            <a class="need-link" data-wa="imovel" href="#">quero algo assim <span>→</span></a>
+            <h3 data-i18n="n1h">empreendimento na planta</h3>
+            <p data-i18n="n1p">o terreno vira obra e a obra vira casa pronta. o comprador vê o que ainda não existe.</p>
+            <a class="need-link" data-wa="imovel" href="#" data-i18n="quero">quero algo assim <span>→</span></a>
           </div>
         </article>
         <article class="need">
-          <div class="media"><span class="tag"><span class="dot">◉</span> render_02 · produto</span><video data-src="assets/v/need-produto.mp4" poster="assets/v/need-produto.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="media"><span class="tag" data-i18n="tg_2"><span class="dot">◉</span> render_02 · produto</span><video data-src="assets/v/need-produto.mp4" poster="assets/v/need-produto.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
           <div class="need-body">
-            <h3>lançar um produto</h3>
-            <p>o produto em cena com textura, luz e movimento de comercial, mesmo antes da primeira foto.</p>
-            <a class="need-link" data-wa="produto" href="#">quero algo assim <span>→</span></a>
+            <h3 data-i18n="n2h">lançar um produto</h3>
+            <p data-i18n="n2p">o produto em cena com textura, luz e movimento de comercial, mesmo antes da primeira foto.</p>
+            <a class="need-link" data-wa="produto" href="#" data-i18n="quero">quero algo assim <span>→</span></a>
           </div>
         </article>
 
         <article class="need">
-          <div class="media"><span class="tag"><span class="dot">◉</span> render_03 · anúncio</span><video data-src="assets/v/need-anuncio.mp4" poster="assets/v/need-anuncio.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="media"><span class="tag" data-i18n="tg_3"><span class="dot">◉</span> render_03 · anúncio</span><video data-src="assets/v/need-anuncio.mp4" poster="assets/v/need-anuncio.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
           <div class="need-body">
-            <h3>anúncio pras redes</h3>
-            <p>15 a 30 segundos pensados pra segurar quem rola o feed já no primeiro segundo.</p>
-            <a class="need-link" data-wa="anuncio" href="#">quero algo assim <span>→</span></a>
+            <h3 data-i18n="n3h">anúncio pras redes</h3>
+            <p data-i18n="n3p">15 a 30 segundos pensados pra segurar quem rola o feed já no primeiro segundo.</p>
+            <a class="need-link" data-wa="anuncio" href="#" data-i18n="quero">quero algo assim <span>→</span></a>
           </div>
         </article>
 
         <article class="need">
           <div class="media"><span class="tag"><span class="dot">◉</span> render_04 · motion</span><video data-src="assets/v/need-motion.mp4" poster="assets/v/need-motion.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
           <div class="need-body">
-            <h3>motion para marcas</h3>
-            <p>a mensagem da sua marca em movimento: plano, oferta, produto ou serviço explicado com texto, forma e ritmo.</p>
-            <a class="need-link" data-wa="motion" href="#">quero algo assim <span>→</span></a>
+            <h3 data-i18n="n4h">motion para marcas</h3>
+            <p data-i18n="n4p">a mensagem da sua marca em movimento: plano, oferta, produto ou serviço explicado com texto, forma e ritmo.</p>
+            <a class="need-link" data-wa="motion" href="#" data-i18n="quero">quero algo assim <span>→</span></a>
           </div>
         </article>
 
         <article class="need">
-          <div class="media"><span class="tag"><span class="dot">◉</span> render_05 · interface</span><video data-src="assets/v/need-app.mp4" poster="assets/v/need-app.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="media"><span class="tag" data-i18n="tg_5"><span class="dot">◉</span> render_05 · interface</span><video data-src="assets/v/need-app.mp4" poster="assets/v/need-app.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
           <div class="need-body">
-            <h3>app em movimento</h3>
-            <p>as telas do seu app ganham vida pra lançar, vender ou ensinar a usar.</p>
-            <a class="need-link" data-wa="app" href="#">quero algo assim <span>→</span></a>
+            <h3 data-i18n="n5h">app em movimento</h3>
+            <p data-i18n="n5p">as telas do seu app ganham vida pra lançar, vender ou ensinar a usar.</p>
+            <a class="need-link" data-wa="app" href="#" data-i18n="quero">quero algo assim <span>→</span></a>
           </div>
         </article>
 
         <article class="need">
-          <div class="media"><span class="tag"><span class="dot">◉</span> render_06 · marca</span><video data-src="assets/v/need-logo.mp4" poster="assets/v/need-logo.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="media"><span class="tag" data-i18n="tg_6"><span class="dot">◉</span> render_06 · marca</span><video data-src="assets/v/need-logo.mp4" poster="assets/v/need-logo.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
           <div class="need-body">
-            <h3>logo animado e vinheta</h3>
-            <p>a assinatura que abre e fecha os seus vídeos, com o som e o ritmo da marca.</p>
-            <a class="need-link" data-wa="logo" href="#">quero algo assim <span>→</span></a>
+            <h3 data-i18n="n6h">logo animado e vinheta</h3>
+            <p data-i18n="n6p">a assinatura que abre e fecha os seus vídeos, com o som e o ritmo da marca.</p>
+            <a class="need-link" data-wa="logo" href="#" data-i18n="quero">quero algo assim <span>→</span></a>
           </div>
         </article>
 
         <article class="need">
           <div class="media">
-            <span class="tag"><span class="dot">◉</span> render_07 · personagem</span>
+            <span class="tag" data-i18n="tg_7"><span class="dot">◉</span> render_07 · personagem</span>
             <span class="split-tag t1">3D</span><span class="split-tag t2">2D</span>
             <video data-src="assets/v/need-personagem.mp4" poster="assets/v/need-personagem.jpg" muted loop playsinline preload="none" aria-label="A mesma personagem em animação 3D e em 2D"></video>
           </div>
           <div class="need-body">
-            <h3>personagem e animação</h3>
-            <p>um personagem próprio da marca, igual do primeiro ao último vídeo. em 3D de longa ou em 2D de desenho.</p>
-            <a class="need-link" data-wa="personagem" href="#">quero algo assim <span>→</span></a>
+            <h3 data-i18n="n7h">personagem e animação</h3>
+            <p data-i18n="n7p">um personagem próprio da marca, igual do primeiro ao último vídeo. em 3D de longa ou em 2D de desenho.</p>
+            <a class="need-link" data-wa="personagem" href="#" data-i18n="quero">quero algo assim <span>→</span></a>
           </div>
         </article>
 
         <article class="need">
-          <div class="media"><span class="tag"><span class="dot">◉</span> render_08 · conceito</span><video data-src="assets/v/need-impossivel.mp4" poster="assets/v/need-impossivel.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="media"><span class="tag" data-i18n="tg_8"><span class="dot">◉</span> render_08 · conceito</span><video data-src="assets/v/need-impossivel.mp4" poster="assets/v/need-impossivel.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
           <div class="need-body">
-            <h3>a cena que não dá pra filmar</h3>
-            <p>uma quadra acima das nuvens, um lugar que não existe, um efeito que custaria uma produção inteira.</p>
-            <a class="need-link" data-wa="impossivel" href="#">quero algo assim <span>→</span></a>
+            <h3 data-i18n="n8h">a cena que não dá pra filmar</h3>
+            <p data-i18n="n8p">uma quadra acima das nuvens, um lugar que não existe, um efeito que custaria uma produção inteira.</p>
+            <a class="need-link" data-wa="impossivel" href="#" data-i18n="quero">quero algo assim <span>→</span></a>
           </div>
         </article>
 
         <article class="need">
           <div class="media"><span class="tag"><span class="dot">◉</span> render_09 · trend</span><video data-src="assets/v/need-troca.mp4" poster="assets/v/need-troca.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
           <div class="need-body">
-            <h3>troca de personagem</h3>
-            <p>a cena da trend com qualquer personagem no lugar. o mesmo movimento, outra cara.</p>
-            <a class="need-link" data-wa="troca" href="#">quero algo assim <span>→</span></a>
+            <h3 data-i18n="n9h">troca de personagem</h3>
+            <p data-i18n="n9p">a cena da trend com qualquer personagem no lugar. o mesmo movimento, outra cara.</p>
+            <a class="need-link" data-wa="troca" href="#" data-i18n="quero">quero algo assim <span>→</span></a>
           </div>
         </article>
       </div>
-      <p class="label swipe-hint">arraste para o lado →</p>
+      <p class="label swipe-hint" data-i18n="swipe">arraste para o lado →</p>
     </div>
   </section>
 
   <section id="produto">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label"><span class="dot">//</span> produto em cena</p>
-        <h2 data-scramble>o produto contando a própria história.</h2>
-        <p>textura, detalhe e acabamento em primeiro plano. sem estúdio, sem fotógrafo e sem esperar a peça ficar pronta.</p>
+        <p class="label" data-i18n="lb_prod"><span class="dot">//</span> produto em cena</p>
+        <h2 data-scramble data-i18n="h_prod">o produto contando a própria história.</h2>
+        <p data-i18n="p_prod">textura, detalhe e acabamento em primeiro plano. sem estúdio, sem fotógrafo e sem esperar a peça ficar pronta.</p>
       </div>
       <div class="vitrine">
         <article class="vit">
-          <div class="media"><span class="tag"><span class="dot">◉</span> render · moda</span><video data-src="assets/v/produto-polo.mp4" poster="assets/v/produto-polo.jpg" muted loop playsinline preload="none" aria-label="Uma camisa polo se construindo fio a fio numa quadra de saibro"></video></div>
+          <div class="media"><span class="tag" data-i18n="tg_moda"><span class="dot">◉</span> render · moda</span><video data-src="assets/v/produto-polo.mp4" poster="assets/v/produto-polo.jpg" muted loop playsinline preload="none" aria-label="Uma camisa polo se construindo fio a fio numa quadra de saibro"></video></div>
           <div class="vit-body">
-            <h3>do fio ao ícone</h3>
-            <p>a peça se constrói diante da câmera: tecido, gola e bordado em evidência.</p>
-            <a class="need-link" data-wa="produto" href="#">quero algo assim <span>→</span></a>
+            <h3 data-i18n="v1h">do fio ao ícone</h3>
+            <p data-i18n="v1p">a peça se constrói diante da câmera: tecido, gola e bordado em evidência.</p>
+            <a class="need-link" data-wa="produto" href="#" data-i18n="quero">quero algo assim <span>→</span></a>
           </div>
         </article>
         <article class="vit">
-          <div class="media"><span class="tag"><span class="dot">◉</span> render · bebida</span><video data-src="assets/v/produto-lata.mp4" poster="assets/v/produto-lata.jpg" muted loop playsinline preload="none" aria-label="Lata de bebida no gelo com fruta e condensação"></video></div>
+          <div class="media"><span class="tag" data-i18n="tg_beb"><span class="dot">◉</span> render · bebida</span><video data-src="assets/v/produto-lata.mp4" poster="assets/v/produto-lata.jpg" muted loop playsinline preload="none" aria-label="Lata de bebida no gelo com fruta e condensação"></video></div>
           <div class="vit-body">
-            <h3>o sabor em cena</h3>
-            <p>gelo, condensação e fruta. a embalagem como protagonista de comercial.</p>
-            <a class="need-link" data-wa="produto" href="#">quero algo assim <span>→</span></a>
+            <h3 data-i18n="v2h">o sabor em cena</h3>
+            <p data-i18n="v2p">gelo, condensação e fruta. a embalagem como protagonista de comercial.</p>
+            <a class="need-link" data-wa="produto" href="#" data-i18n="quero">quero algo assim <span>→</span></a>
           </div>
         </article>
         <article class="vit">
-          <div class="media"><span class="tag"><span class="dot">◉</span> render · calçado</span><video data-src="assets/v/produto-tenis.mp4" poster="assets/v/produto-tenis.jpg" muted loop playsinline preload="none" aria-label="Tênis rosa em macro, com costura e logo em detalhe"></video></div>
+          <div class="media"><span class="tag" data-i18n="tg_calc"><span class="dot">◉</span> render · calçado</span><video data-src="assets/v/produto-tenis.mp4" poster="assets/v/produto-tenis.jpg" muted loop playsinline preload="none" aria-label="Tênis rosa em macro, com costura e logo em detalhe"></video></div>
           <div class="vit-body">
-            <h3>o detalhe que vende</h3>
-            <p>material, costura e logo em macro, num universo com a cara da marca.</p>
-            <a class="need-link" data-wa="produto" href="#">quero algo assim <span>→</span></a>
+            <h3 data-i18n="v3h">o detalhe que vende</h3>
+            <p data-i18n="v3p">material, costura e logo em macro, num universo com a cara da marca.</p>
+            <a class="need-link" data-wa="produto" href="#" data-i18n="quero">quero algo assim <span>→</span></a>
           </div>
         </article>
       </div>
-      <p class="label swipe-hint">arraste para o lado →</p>
+      <p class="label swipe-hint" data-i18n="swipe">arraste para o lado →</p>
     </div>
   </section>
 
@@ -922,24 +934,24 @@
         <div class="ba" id="ba" role="slider" aria-label="Arraste para comparar o vídeo bruto com o vídeo editado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
           <video data-src="assets/v/edicao-bruto.mp4" poster="assets/v/edicao-bruto.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
           <video class="ba-edit" data-src="assets/v/edicao-editado.mp4" poster="assets/v/edicao-editado.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-          <span class="ba-tag l">bruto</span><span class="ba-tag r"><span class="dot">◉</span> editado</span>
+          <span class="ba-tag l" data-i18n="ba_l">bruto</span><span class="ba-tag r" data-i18n="ba_r"><span class="dot">◉</span> editado</span>
           <span class="ba-line"></span><span class="ba-knob">‹›</span>
         </div>
         <div>
           <div class="sec-head" style="margin-bottom:0">
-          <p class="label"><span class="dot">//</span> edição</p>
-          <h2 data-scramble>o mesmo take. outro vídeo.</h2>
-          <p>arraste e compare. você manda o que gravou, ou a gente gera a cena, e devolve um vídeo feito pra segurar quem assiste até o último segundo.</p>
+          <p class="label" data-i18n="lb_ed"><span class="dot">//</span> edição</p>
+          <h2 data-scramble data-i18n="h_ed">o mesmo take. outro vídeo.</h2>
+          <p data-i18n="p_ed">arraste e compare. você manda o que gravou, ou a gente gera a cena, e devolve um vídeo feito pra segurar quem assiste até o último segundo.</p>
           </div>
           <ul class="edicao-lista">
-            <li>corte no ritmo, sem pausa morta</li>
-            <li>legenda e grafismo no tempo da fala</li>
-            <li>trilha, efeitos e som tratados</li>
-            <li>pronto em 48 h</li>
+            <li data-i18n="ed1">corte no ritmo, sem pausa morta</li>
+            <li data-i18n="ed2">legenda e grafismo no tempo da fala</li>
+            <li data-i18n="ed3">trilha, efeitos e som tratados</li>
+            <li data-i18n="ed4">pronto em 48 h</li>
           </ul>
           <div class="edicao-acoes">
-            <a class="btn btn-primary" data-wa="edicao" href="#">quero editar meu vídeo <span>→</span></a>
-            <a class="btn btn-ghost" href="assets/v/edicao-completo.mp4" target="_blank" rel="noopener" data-ver="edicao">ver o vídeo inteiro, com som</a>
+            <a class="btn btn-primary" data-wa="edicao" href="#" data-i18n="edb">quero editar meu vídeo <span>→</span></a>
+            <a class="btn btn-ghost" href="assets/v/edicao-completo.mp4" target="_blank" rel="noopener" data-ver="edicao" data-i18n="edv">ver o vídeo inteiro, com som</a>
           </div>
         </div>
       </div>
@@ -949,40 +961,40 @@
   <section id="por-que">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label"><span class="dot">//</span> por que assim</p>
-        <h2 data-scramble>tudo que um set entrega. sem o set.</h2>
-        <p>e o que nenhum set entrega: o produto que ainda não foi fabricado, o prédio que ainda não subiu.</p>
+        <p class="label" data-i18n="lb_pq"><span class="dot">//</span> por que assim</p>
+        <h2 data-scramble data-i18n="h_pq">tudo que um set entrega. sem o set.</h2>
+        <p data-i18n="p_pq">e o que nenhum set entrega: o produto que ainda não foi fabricado, o prédio que ainda não subiu.</p>
       </div>
       <div class="compare" role="table" aria-label="Filmagem tradicional comparada à nullvision">
         <div class="compare-row compare-head label" role="row">
           <div role="columnheader"></div>
-          <div role="columnheader">filmagem tradicional</div>
+          <div role="columnheader" data-i18n="c0">filmagem tradicional</div>
           <div role="columnheader"><span class="dot">◉</span> nullvision</div>
         </div>
         <div class="compare-row" role="row">
-          <div role="cell">equipe, câmera e locação</div>
-          <div role="cell">diária de equipe e aluguel</div>
-          <div role="cell">não precisa</div>
+          <div role="cell" data-i18n="c1a">equipe, câmera e locação</div>
+          <div role="cell" data-i18n="c1b">diária de equipe e aluguel</div>
+          <div role="cell" data-i18n="c1c">não precisa</div>
         </div>
         <div class="compare-row" role="row">
-          <div role="cell">elenco</div>
-          <div role="cell">teste, cachê e agenda</div>
-          <div role="cell">personagem próprio e consistente</div>
+          <div role="cell" data-i18n="c2a">elenco</div>
+          <div role="cell" data-i18n="c2b">teste, cachê e agenda</div>
+          <div role="cell" data-i18n="c2c">personagem próprio e consistente</div>
         </div>
         <div class="compare-row" role="row">
-          <div role="cell">o que ainda não existe</div>
-          <div role="cell">não dá pra filmar</div>
-          <div role="cell">entra em cena</div>
+          <div role="cell" data-i18n="c3a">o que ainda não existe</div>
+          <div role="cell" data-i18n="c3b">não dá pra filmar</div>
+          <div role="cell" data-i18n="c3c">entra em cena</div>
         </div>
         <div class="compare-row" role="row">
-          <div role="cell">refazer uma cena</div>
-          <div role="cell">nova diária</div>
-          <div role="cell">nova versão</div>
+          <div role="cell" data-i18n="c4a">refazer uma cena</div>
+          <div role="cell" data-i18n="c4b">nova diária</div>
+          <div role="cell" data-i18n="c4c">nova versão</div>
         </div>
         <div class="compare-row" role="row">
-          <div role="cell">prazo</div>
-          <div role="cell">semanas</div>
-          <div role="cell">dias</div>
+          <div role="cell" data-i18n="c5a">prazo</div>
+          <div role="cell" data-i18n="c5b">semanas</div>
+          <div role="cell" data-i18n="c5c">dias</div>
         </div>
       </div>
     </div>
@@ -991,24 +1003,24 @@
   <section id="como-funciona">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label"><span class="dot">//</span> como funciona</p>
-        <h2 data-scramble>três passos, e você aprova antes de pagar.</h2>
+        <p class="label" data-i18n="lb_cf"><span class="dot">//</span> como funciona</p>
+        <h2 data-scramble data-i18n="h_cf">três passos, e você aprova antes de pagar.</h2>
       </div>
       <div class="steps">
         <div class="step">
           <p class="label">01_<span class="bar"><b>██</b>████</span></p>
-          <h3>conversa</h3>
-          <p>pelo whatsapp, você chega com uma ideia pronta ou só com o que precisa resolver. as duas funcionam: a gente desenvolve a partir do que tiver.</p>
+          <h3 data-i18n="s1h">conversa</h3>
+          <p data-i18n="s1p">pelo whatsapp, você chega com uma ideia pronta ou só com o que precisa resolver. as duas funcionam: a gente desenvolve a partir do que tiver.</p>
         </div>
         <div class="step">
           <p class="label">02_<span class="bar"><b>████</b>██</span></p>
-          <h3>proposta e orçamento</h3>
-          <p>a gente devolve o que vai ser feito, o prazo e o valor fechado. nada é produzido antes do seu ok.</p>
+          <h3 data-i18n="s2h">proposta e orçamento</h3>
+          <p data-i18n="s2p">a gente devolve o que vai ser feito, o prazo e o valor fechado. nada é produzido antes do seu ok.</p>
         </div>
         <div class="step">
           <p class="label">03_<span class="bar"><b>██████</b></span></p>
-          <h3>produção e entrega</h3>
-          <p>com o sinal, a produção começa. duas rodadas de revisão incluídas e entrega por link, no formato de cada rede.</p>
+          <h3 data-i18n="s3h">produção e entrega</h3>
+          <p data-i18n="s3p">com o sinal, a produção começa. duas rodadas de revisão incluídas e entrega por link, no formato de cada rede.</p>
         </div>
       </div>
     </div>
@@ -1019,16 +1031,16 @@
       <div class="ident">
         <div>
           <div class="sec-head">
-            <p class="label"><span class="dot">//</span> além do vídeo</p>
-            <h2 data-scramble>com a sua identidade.</h2>
-            <p>a marca inteira com a mesma cara, do vídeo à apresentação e ao site.</p>
+            <p class="label" data-i18n="lb_id"><span class="dot">//</span> além do vídeo</p>
+            <h2 data-scramble data-i18n="h_id">com a sua identidade.</h2>
+            <p data-i18n="p_id">a marca inteira com a mesma cara, do vídeo à apresentação e ao site.</p>
           </div>
           <ul class="ident-list">
-            <li><span>identidade visual</span><span>logo, cores, manual</span></li>
-            <li><span>apresentações</span><span>deck comercial, pitch</span></li>
-            <li><span>documentos</span><span>one-pager, proposta, catálogo</span></li>
-            <li><span>sites</span><span>lançamento, institucional</span></li>
-            <li><span>protótipo de app</span><span>telas navegáveis</span></li>
+            <li data-i18n="i1"><span>identidade visual</span><span>logo, cores, manual</span></li>
+            <li data-i18n="i2"><span>apresentações</span><span>deck comercial, pitch</span></li>
+            <li data-i18n="i3"><span>documentos</span><span>one-pager, proposta, catálogo</span></li>
+            <li data-i18n="i4"><span>sites</span><span>lançamento, institucional</span></li>
+            <li data-i18n="i5"><span>protótipo de app</span><span>telas navegáveis</span></li>
           </ul>
         </div>
         <div>
@@ -1036,25 +1048,25 @@
             <p class="term" aria-hidden="true">&gt; aplicando identidade: <b id="brandName">nullvision</b><span class="caret"></span></p>
             <div class="mocks">
               <div class="mock m-slide">
-                <div class="meta"><span>apresentação</span><span>01 / 12</span></div>
-                <div class="ttl">sua marca,<br><span class="acc">em todo lugar.</span></div>
+                <div class="meta" data-i18n="mk1"><span>apresentação</span><span>01 / 12</span></div>
+                <div class="ttl" data-i18n="mk2">sua marca,<br><span class="acc">em todo lugar.</span></div>
                 <div class="bar"></div>
               </div>
               <div class="mock m-phone">
-                <div class="ttl">novo<br><span class="acc">produto</span></div>
+                <div class="ttl" data-i18n="mk3">novo<br><span class="acc">produto</span></div>
                 <div class="blk"></div>
-                <span class="pill">saiba mais</span>
+                <span class="pill" data-i18n="mk4">saiba mais</span>
               </div>
               <div class="mock m-site">
                 <div class="chrome"><i></i><i></i><i></i></div>
                 <div class="in">
-                  <div><div class="ttl">a mesma cara, do vídeo ao site.</div><span class="btnm">conhecer</span></div>
+                  <div><div class="ttl" data-i18n="mk5">a mesma cara, do vídeo ao site.</div><span class="btnm" data-i18n="mk6">conhecer</span></div>
                   <div class="img"></div>
                 </div>
               </div>
             </div>
           </div>
-          <p class="ident-note">// exemplos ilustrativos. no seu projeto, entram as suas cores, fontes e logo.</p>
+          <p class="ident-note" data-i18n="idn">// exemplos ilustrativos. no seu projeto, entram as suas cores, fontes e logo.</p>
         </div>
       </div>
     </div>
@@ -1063,26 +1075,26 @@
   <section id="quem-recebeu">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label"><span class="dot">//</span> quem já recebeu</p>
-        <h2 data-scramble>o que disseram.</h2>
-        <p>mensagens reais de quem recebeu o trabalho, do jeito que chegaram.</p>
+        <p class="label" data-i18n="lb_qr"><span class="dot">//</span> quem já recebeu</p>
+        <h2 data-scramble data-i18n="h_qr">o que disseram.</h2>
+        <p data-i18n="p_qr">mensagens reais de quem recebeu o trabalho, do jeito que chegaram.</p>
       </div>
       <div class="provas">
         <figure class="prova">
           <img src="assets/prova/essence.jpg" alt="Mensagem da cliente: Ficou ótimo o vídeo! Entrega rápida! Obrigada" loading="lazy" width="540" height="420">
-          <figcaption class="label">clínica · vídeo de divulgação</figcaption>
+          <figcaption class="label" data-i18n="f1">clínica · vídeo de divulgação</figcaption>
         </figure>
         <figure class="prova">
           <img src="assets/prova/edmar.jpg" alt="Mensagens do cliente: aplausos, Aumentou a velocidade da narração não foi? e Tá muito massa" loading="lazy" width="800" height="382">
-          <figcaption class="label">recurso educacional · vídeo com narração</figcaption>
+          <figcaption class="label" data-i18n="f2">recurso educacional · vídeo com narração</figcaption>
         </figure>
         <figure class="prova">
           <img src="assets/prova/dashboard.jpg" alt="Cliente responde Show com aplausos ao receber o documento" loading="lazy" width="740" height="400">
-          <figcaption class="label">documento com a identidade do cliente</figcaption>
+          <figcaption class="label" data-i18n="f3">documento com a identidade do cliente</figcaption>
         </figure>
         <figure class="prova">
           <img src="assets/prova/granja.jpg" alt="Manual de identidade enviado e a cliente responde Top e Amei esses 3" loading="lazy" width="1518" height="618">
-          <figcaption class="label">granja · identidade visual</figcaption>
+          <figcaption class="label" data-i18n="f4">granja · identidade visual</figcaption>
         </figure>
       </div>
     </div>
@@ -1091,33 +1103,33 @@
   <section id="perguntas">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label"><span class="dot">//</span> perguntas</p>
-        <h2 data-scramble>o que costumam perguntar.</h2>
+        <p class="label" data-i18n="lb_faq"><span class="dot">//</span> perguntas</p>
+        <h2 data-scramble data-i18n="h_faq">o que costumam perguntar.</h2>
       </div>
       <div class="faq">
         <details>
-          <summary>quanto custa?</summary>
-          <p>a edição de um vídeo que você já gravou começa em R$ 300. vídeos com cenas geradas, motion ou personagem dependem do formato, da duração e do que entra em cena. em todos os casos você recebe o valor fechado antes de pagar qualquer coisa.</p>
+          <summary data-i18n="q1">quanto custa?</summary>
+          <p data-i18n="a1">depende do formato, da duração e do que entra em cena: edição de um vídeo que você já gravou, cenas geradas, motion ou personagem. em todos os casos você recebe o valor fechado antes de pagar qualquer coisa.</p>
         </details>
         <details>
-          <summary>quanto tempo leva?</summary>
-          <p>peças curtas ficam prontas em 2 a 4 dias. filmes mais longos e campanhas, em 1 a 2 semanas.</p>
+          <summary data-i18n="q2">quanto tempo leva?</summary>
+          <p data-i18n="a2">peças curtas ficam prontas em 2 a 4 dias. filmes mais longos e campanhas, em 1 a 2 semanas.</p>
         </details>
         <details>
-          <summary>e se eu quiser mudar alguma coisa?</summary>
-          <p>todo projeto tem duas rodadas de revisão incluídas. a proposta também é aprovada antes, então a surpresa fica pequena.</p>
+          <summary data-i18n="q3">e se eu quiser mudar alguma coisa?</summary>
+          <p data-i18n="a3">todo projeto tem duas rodadas de revisão incluídas. a proposta também é aprovada antes, então a surpresa fica pequena.</p>
         </details>
         <details>
-          <summary>vocês editam vídeo que eu já gravei?</summary>
-          <p>editamos. você manda o material bruto e recebe o vídeo com corte, legenda, grafismo, cor e som. a edição essencial fica pronta em até 48 horas; com motion graphics, em até 3 dias úteis.</p>
+          <summary data-i18n="q4">vocês editam vídeo que eu já gravei?</summary>
+          <p data-i18n="a4">editamos. você manda o material bruto e recebe o vídeo com corte, legenda, grafismo, cor e som. a edição essencial fica pronta em até 48 horas; com motion graphics, em até 3 dias úteis.</p>
         </details>
         <details>
-          <summary>posso usar em anúncio pago?</summary>
-          <p>pode. onde o vídeo vai rodar (redes, site, mídia paga, TV) é combinado no orçamento.</p>
+          <summary data-i18n="q5">posso usar em anúncio pago?</summary>
+          <p data-i18n="a5">pode. onde o vídeo vai rodar (redes, site, mídia paga, TV) é combinado no orçamento.</p>
         </details>
         <details>
-          <summary>preciso ter o roteiro pronto?</summary>
-          <p>não. você pode chegar com a ideia pronta ou só com o que precisa resolver. quando a peça pede roteiro (narração, cenas encadeadas, uma história), a gente escreve, e ele entra no orçamento como parte do projeto.</p>
+          <summary data-i18n="q6">preciso ter o roteiro pronto?</summary>
+          <p data-i18n="a6">não. você pode chegar com a ideia pronta ou só com o que precisa resolver. quando a peça pede roteiro (narração, cenas encadeadas, uma história), a gente escreve, e ele entra no orçamento como parte do projeto.</p>
         </details>
       </div>
     </div>
@@ -1125,16 +1137,16 @@
 
   <section class="final" id="contato">
     <div class="wrap">
-      <p class="label"><span class="dot">&gt;</span> próximo passo<span class="caret"></span></p>
-      <h2 data-scramble style="margin-top:16px">conta o que você tem em mente.</h2>
-      <p>a resposta chega em até 1 dia útil, com as perguntas certas pra montar a proposta.</p>
+      <p class="label" data-i18n="lb_fin"><span class="dot">&gt;</span> próximo passo<span class="caret"></span></p>
+      <h2 data-scramble style="margin-top:16px" data-i18n="h_fin">conta o que você tem em mente.</h2>
+      <p data-i18n="p_fin">a resposta chega em até 1 dia útil, com as perguntas certas pra montar a proposta.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-wa="final" href="#">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
-          falar no whatsapp
+          <span data-i18n="wa">falar no whatsapp</span>
         </a>
       </div>
-      <p class="alt">prefere e-mail? <a data-contact="email" href="mailto:nullvisionai@gmail.com">nullvisionai@gmail.com</a></p>
+      <p class="alt" data-i18n="alt">prefere e-mail? <a data-contact="email" href="mailto:nullvisionai@gmail.com">nullvisionai@gmail.com</a></p>
     </div>
   </section>
 
@@ -1149,7 +1161,7 @@
     </div>
     <div>
       <p><a href="https://www.instagram.com/nullvision.ai/" target="_blank" rel="noopener">instagram @nullvision.ai</a></p>
-      <p style="margin-top:10px">peças com marcas de terceiros são conceitos independentes, sem vínculo com as marcas. este site usa o pixel da Meta para contar visitas e cliques de contato; nenhum dado pessoal é pedido aqui.</p>
+      <p style="margin-top:10px" data-i18n="foot">peças com marcas de terceiros são conceitos independentes, sem vínculo com as marcas. este site usa o pixel da Meta para contar visitas e cliques de contato; nenhum dado pessoal é pedido aqui.</p>
     </div>
   </div>
 </footer>
@@ -1411,6 +1423,77 @@
       if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
     }, { threshold: 0.3 }).observe(demo);
   }
+
+  /* ---------- idioma (PT / EN / ES) ---------- */
+  const I18N = {"en": {"nav1": "/work", "nav2": "/how-it-works", "nav3": "/identity", "status": "<i></i>render in progress", "wa": "chat on whatsapp", "typed": "video and design studio", "h1": "what you imagine, <strong>ready for the screen.</strong>", "hsub": "video, 3D, animation and design for brands. made with AI and code, with no film crew and no location, in days.", "ver": "see the work ↓", "tg_a3": "<span class=\"dot\">◉</span> render_03 · architecture", "tg_v6": "<span class=\"dot\">◉</span> render_06 · vehicle", "tg_a4": "<span class=\"dot\">◉</span> render_04 · action", "lb_need": "<span class=\"dot\">//</span> what do you need?", "h_need": "pick what you want to solve.", "p_need": "every video below was made without a camera. click the one closest to your case and the conversation starts there.", "tg_1": "<span class=\"dot\">◉</span> render_01 · architecture", "n1h": "off-plan development", "n1p": "the lot becomes a build and the build becomes a finished home. the buyer sees what doesn't exist yet.", "tg_2": "<span class=\"dot\">◉</span> render_02 · product", "n2h": "launch a product", "n2p": "your product on screen with commercial-grade texture, light and motion, even before the first photo.", "tg_3": "<span class=\"dot\">◉</span> render_03 · ad", "n3h": "social media ad", "n3p": "15 to 30 seconds built to stop the scroll in the very first second.", "n4h": "motion for brands", "n4p": "your brand's message in motion: a plan, offer, product or service explained with type, shape and rhythm.", "tg_5": "<span class=\"dot\">◉</span> render_05 · interface", "n5h": "app in motion", "n5p": "your app's screens come to life to launch it, sell it or teach people to use it.", "tg_6": "<span class=\"dot\">◉</span> render_06 · brand", "n6h": "animated logo and sting", "n6p": "the signature that opens and closes your videos, with your brand's sound and rhythm.", "tg_7": "<span class=\"dot\">◉</span> render_07 · character", "n7h": "character and animation", "n7p": "a character of your own, identical from the first video to the last. feature-film 3D or hand-drawn 2D.", "tg_8": "<span class=\"dot\">◉</span> render_08 · concept", "n8h": "the shot you can't film", "n8p": "a court above the clouds, a place that doesn't exist, an effect that would cost a whole production.", "n9h": "character swap", "n9p": "the trending scene with any character in it. same motion, a different face.", "quero": "i want something like this <span>→</span>", "swipe": "swipe sideways →", "lb_prod": "<span class=\"dot\">//</span> product on screen", "h_prod": "the product telling its own story.", "p_prod": "texture, detail and finish up close. no studio, no photographer and no waiting for the product to be made.", "tg_moda": "<span class=\"dot\">◉</span> render · fashion", "v1h": "from thread to icon", "v1p": "the piece builds itself on camera: fabric, collar and embroidery up front.", "tg_beb": "<span class=\"dot\">◉</span> render · drinks", "v2h": "flavor on screen", "v2p": "ice, condensation and fruit. the can as the star of a commercial.", "tg_calc": "<span class=\"dot\">◉</span> render · footwear", "v3h": "the detail that sells", "v3p": "material, stitching and logo in macro, in a world built around the brand.", "ba_l": "raw", "ba_r": "<span class=\"dot\">◉</span> edited", "lb_ed": "<span class=\"dot\">//</span> editing", "h_ed": "same take. a different video.", "p_ed": "drag and compare. you send what you shot, or we generate the scene, and you get back a video built to hold viewers to the last second.", "ed1": "cut on the beat, no dead air", "ed2": "captions and graphics timed to the voice", "ed3": "music, effects and mixed sound", "ed4": "ready in 48 h", "edb": "edit my video <span>→</span>", "edv": "watch the full video, with sound", "lb_pq": "<span class=\"dot\">//</span> why this way", "h_pq": "everything a set delivers. without the set.", "p_pq": "and what no set can deliver: the product that hasn't been made yet, the building that hasn't gone up.", "c0": "traditional shoot", "c1a": "crew, camera and location", "c1b": "crew day rates and rentals", "c1c": "not needed", "c2a": "cast", "c2b": "casting, fees and schedules", "c2c": "your own consistent character", "c3a": "what doesn't exist yet", "c3b": "can't be filmed", "c3c": "goes on screen", "c4a": "redoing a scene", "c4b": "another shoot day", "c4c": "a new version", "c5a": "turnaround", "c5b": "weeks", "c5c": "days", "lb_cf": "<span class=\"dot\">//</span> how it works", "h_cf": "three steps, and you approve before you pay.", "s1h": "talk", "s1p": "on whatsapp, bring a finished idea or just the problem you need to solve. both work: we build from whatever you have.", "s2h": "proposal and quote", "s2p": "we send back what will be made, the deadline and a fixed price. nothing is produced before your ok.", "s3h": "production and delivery", "s3p": "production starts with the deposit. two rounds of revisions included, delivered by link in each platform's format.", "lb_id": "<span class=\"dot\">//</span> beyond video", "h_id": "with your identity.", "p_id": "the whole brand with one look, from video to deck to website.", "i1": "<span>visual identity</span><span>logo, colors, guidelines</span>", "i2": "<span>presentations</span><span>sales deck, pitch</span>", "i3": "<span>documents</span><span>one-pager, proposal, catalog</span>", "i4": "<span>websites</span><span>launch, corporate</span>", "i5": "<span>app prototype</span><span>clickable screens</span>", "mk1": "<span>presentation</span><span>01 / 12</span>", "mk2": "your brand,<br><span class=\"acc\">everywhere.</span>", "mk3": "new<br><span class=\"acc\">product</span>", "mk4": "learn more", "mk5": "one look, from video to website.", "mk6": "explore", "idn": "// illustrative examples. your project uses your own colors, fonts and logo.", "lb_qr": "<span class=\"dot\">//</span> who's received it", "h_qr": "what they said.", "p_qr": "real messages from people who received the work, exactly as they arrived (in portuguese).", "f1": "clinic · promo video", "f2": "educational resource · narrated video", "f3": "document in the client's identity", "f4": "farm · visual identity", "lb_faq": "<span class=\"dot\">//</span> questions", "h_faq": "what people usually ask.", "q1": "how much does it cost?", "a1": "it depends on the format, the length and what goes on screen: editing footage you've already shot, generated scenes, motion or characters. either way, you get a fixed price before paying anything.", "q2": "how long does it take?", "a2": "short pieces are ready in 2 to 4 days. longer films and campaigns, in 1 to 2 weeks.", "q3": "what if i want to change something?", "a3": "every project includes two rounds of revisions. the proposal is approved first too, so surprises stay small.", "q4": "do you edit footage i've already shot?", "a4": "we do. send the raw footage and get back a video with cuts, captions, graphics, color and sound. essential editing is ready within 48 hours; with motion graphics, within 3 business days.", "q5": "can i use it in paid ads?", "a5": "yes. where the video will run (social, website, paid media, TV) is agreed in the quote.", "q6": "do i need a finished script?", "a6": "no. bring a finished idea or just the problem to solve. when a piece needs a script (voiceover, connected scenes, a story), we write it, and it's part of the quote.", "lb_fin": "<span class=\"dot\">&gt;</span> next step<span class=\"caret\"></span>", "h_fin": "tell us what you have in mind.", "p_fin": "you'll hear back within 1 business day, with the right questions to build your proposal.", "alt": "prefer email? <a data-contact=\"email\" href=\"mailto:nullvisionai@gmail.com\">nullvisionai@gmail.com</a>", "foot": "pieces featuring third-party brands are independent concepts with no affiliation to those brands. this site uses the Meta pixel to count visits and contact clicks; no personal data is requested here."}, "es": {"nav1": "/trabajos", "nav2": "/cómo-funciona", "nav3": "/identidad", "status": "<i></i>render en curso", "wa": "hablar por whatsapp", "typed": "estudio de video y diseño", "h1": "lo que imaginas, <strong>listo para la pantalla.</strong>", "hsub": "video, 3D, animación y diseño para marcas. hechos con IA y código, sin equipo de rodaje ni locación, en días.", "ver": "ver trabajos ↓", "tg_a3": "<span class=\"dot\">◉</span> render_03 · arquitectura", "tg_v6": "<span class=\"dot\">◉</span> render_06 · vehículo", "tg_a4": "<span class=\"dot\">◉</span> render_04 · acción", "lb_need": "<span class=\"dot\">//</span> ¿qué necesitas?", "h_need": "elige lo que quieres resolver.", "p_need": "cada video de abajo se hizo sin cámara. haz clic en el que más se parece a tu caso y la conversación empieza por ahí.", "tg_1": "<span class=\"dot\">◉</span> render_01 · arquitectura", "n1h": "proyecto sobre plano", "n1p": "el terreno se vuelve obra y la obra, casa terminada. el comprador ve lo que todavía no existe.", "tg_2": "<span class=\"dot\">◉</span> render_02 · producto", "n2h": "lanzar un producto", "n2p": "tu producto en escena con textura, luz y movimiento de comercial, incluso antes de la primera foto.", "tg_3": "<span class=\"dot\">◉</span> render_03 · anuncio", "n3h": "anuncio para redes", "n3p": "de 15 a 30 segundos pensados para frenar a quien hace scroll desde el primer segundo.", "n4h": "motion para marcas", "n4p": "el mensaje de tu marca en movimiento: plan, oferta, producto o servicio explicado con texto, forma y ritmo.", "tg_5": "<span class=\"dot\">◉</span> render_05 · interfaz", "n5h": "app en movimiento", "n5p": "las pantallas de tu app cobran vida para lanzar, vender o enseñar a usarla.", "tg_6": "<span class=\"dot\">◉</span> render_06 · marca", "n6h": "logo animado y cortinilla", "n6p": "la firma que abre y cierra tus videos, con el sonido y el ritmo de la marca.", "tg_7": "<span class=\"dot\">◉</span> render_07 · personaje", "n7h": "personaje y animación", "n7p": "un personaje propio de la marca, igual del primer al último video. en 3D de película o en 2D de dibujo.", "tg_8": "<span class=\"dot\">◉</span> render_08 · concepto", "n8h": "la escena que no se puede filmar", "n8p": "una cancha sobre las nubes, un lugar que no existe, un efecto que costaría una producción entera.", "n9h": "cambio de personaje", "n9p": "la escena de la trend con cualquier personaje. el mismo movimiento, otra cara.", "quero": "quiero algo así <span>→</span>", "swipe": "desliza hacia el lado →", "lb_prod": "<span class=\"dot\">//</span> producto en escena", "h_prod": "el producto contando su propia historia.", "p_prod": "textura, detalle y acabado en primer plano. sin estudio, sin fotógrafo y sin esperar a que la pieza esté lista.", "tg_moda": "<span class=\"dot\">◉</span> render · moda", "v1h": "del hilo al ícono", "v1p": "la prenda se construye frente a la cámara: tejido, cuello y bordado en primer plano.", "tg_beb": "<span class=\"dot\">◉</span> render · bebida", "v2h": "el sabor en escena", "v2p": "hielo, condensación y fruta. el envase como protagonista de comercial.", "tg_calc": "<span class=\"dot\">◉</span> render · calzado", "v3h": "el detalle que vende", "v3p": "material, costura y logo en macro, en un universo con la cara de la marca.", "ba_l": "bruto", "ba_r": "<span class=\"dot\">◉</span> editado", "lb_ed": "<span class=\"dot\">//</span> edición", "h_ed": "la misma toma. otro video.", "p_ed": "arrastra y compara. envías lo que grabaste, o generamos la escena, y te devolvemos un video hecho para retener a quien mira hasta el último segundo.", "ed1": "corte al ritmo, sin pausas muertas", "ed2": "subtítulos y gráficos al tiempo de la voz", "ed3": "música, efectos y sonido tratados", "ed4": "listo en 48 h", "edb": "quiero editar mi video <span>→</span>", "edv": "ver el video completo, con sonido", "lb_pq": "<span class=\"dot\">//</span> por qué así", "h_pq": "todo lo que entrega un set. sin el set.", "p_pq": "y lo que ningún set entrega: el producto que aún no se fabricó, el edificio que aún no se levantó.", "c0": "rodaje tradicional", "c1a": "equipo, cámara y locación", "c1b": "jornadas de equipo y alquiler", "c1c": "no hace falta", "c2a": "elenco", "c2b": "casting, honorarios y agenda", "c2c": "personaje propio y consistente", "c3a": "lo que aún no existe", "c3b": "no se puede filmar", "c3c": "entra en escena", "c4a": "rehacer una escena", "c4b": "otra jornada", "c4c": "una nueva versión", "c5a": "plazo", "c5b": "semanas", "c5c": "días", "lb_cf": "<span class=\"dot\">//</span> cómo funciona", "h_cf": "tres pasos, y apruebas antes de pagar.", "s1h": "conversación", "s1p": "por whatsapp, llegas con una idea lista o solo con lo que necesitas resolver. las dos sirven: desarrollamos a partir de lo que tengas.", "s2h": "propuesta y presupuesto", "s2p": "te devolvemos lo que se hará, el plazo y el valor cerrado. nada se produce antes de tu ok.", "s3h": "producción y entrega", "s3p": "con el anticipo empieza la producción. dos rondas de revisión incluidas y entrega por link, en el formato de cada red.", "lb_id": "<span class=\"dot\">//</span> más allá del video", "h_id": "con tu identidad.", "p_id": "toda la marca con la misma cara, del video a la presentación y al sitio.", "i1": "<span>identidad visual</span><span>logo, colores, manual</span>", "i2": "<span>presentaciones</span><span>deck comercial, pitch</span>", "i3": "<span>documentos</span><span>one-pager, propuesta, catálogo</span>", "i4": "<span>sitios</span><span>lanzamiento, institucional</span>", "i5": "<span>prototipo de app</span><span>pantallas navegables</span>", "mk1": "<span>presentación</span><span>01 / 12</span>", "mk2": "tu marca,<br><span class=\"acc\">en todas partes.</span>", "mk3": "nuevo<br><span class=\"acc\">producto</span>", "mk4": "saber más", "mk5": "la misma cara, del video al sitio.", "mk6": "conocer", "idn": "// ejemplos ilustrativos. en tu proyecto entran tus colores, fuentes y logo.", "lb_qr": "<span class=\"dot\">//</span> quién ya lo recibió", "h_qr": "lo que dijeron.", "p_qr": "mensajes reales de quienes recibieron el trabajo, tal como llegaron (en portugués).", "f1": "clínica · video promocional", "f2": "recurso educativo · video con narración", "f3": "documento con la identidad del cliente", "f4": "granja · identidad visual", "lb_faq": "<span class=\"dot\">//</span> preguntas", "h_faq": "lo que suelen preguntar.", "q1": "¿cuánto cuesta?", "a1": "depende del formato, la duración y lo que entra en escena: edición de un video que ya grabaste, escenas generadas, motion o personaje. en todos los casos recibes el valor cerrado antes de pagar nada.", "q2": "¿cuánto tarda?", "a2": "las piezas cortas están listas en 2 a 4 días. películas más largas y campañas, en 1 a 2 semanas.", "q3": "¿y si quiero cambiar algo?", "a3": "todo proyecto incluye dos rondas de revisión. la propuesta también se aprueba antes, así que las sorpresas son pocas.", "q4": "¿editan un video que ya grabé?", "a4": "sí. envías el material en bruto y recibes el video con corte, subtítulos, gráficos, color y sonido. la edición esencial está lista en hasta 48 horas; con motion graphics, en hasta 3 días hábiles.", "q5": "¿puedo usarlo en anuncios pagados?", "a5": "sí. dónde va a circular el video (redes, sitio, medios pagados, TV) se acuerda en el presupuesto.", "q6": "¿necesito tener el guion listo?", "a6": "no. puedes llegar con la idea lista o solo con lo que necesitas resolver. cuando la pieza pide guion (narración, escenas encadenadas, una historia), lo escribimos y entra en el presupuesto como parte del proyecto.", "lb_fin": "<span class=\"dot\">&gt;</span> próximo paso<span class=\"caret\"></span>", "h_fin": "cuéntanos qué tienes en mente.", "p_fin": "la respuesta llega en hasta 1 día hábil, con las preguntas correctas para armar la propuesta.", "alt": "¿prefieres e-mail? <a data-contact=\"email\" href=\"mailto:nullvisionai@gmail.com\">nullvisionai@gmail.com</a>", "foot": "las piezas con marcas de terceros son conceptos independientes, sin vínculo con esas marcas. este sitio usa el píxel de Meta para contar visitas y clics de contacto; aquí no se pide ningún dato personal."}};
+  const META = {
+    pt: { title: document.title, desc: document.querySelector('meta[name="description"]').content, html: 'pt-BR' },
+    en: { title: 'nullvision — what you imagine, ready for the screen', desc: 'Video, 3D, animation and design for brands, made with AI and code. No film crew, no location, in days.', html: 'en' },
+    es: { title: 'nullvision — lo que imaginas, listo para la pantalla', desc: 'Video, 3D, animación y diseño para marcas, hechos con IA y código. Sin equipo de rodaje, sin locación, en días.', html: 'es' }
+  };
+  const WA_I18N = {
+    en: { geral: "Hi! I saw the nullvision website and I'd like to talk about a project.",
+      produto: "Hi! I saw the website and I want a video to launch a product.", anuncio: "Hi! I saw the website and I want a social media ad.",
+      imovel: "Hi! I saw the website and I want an off-plan real estate video.", personagem: "Hi! I saw the website and I want to create a character or an animation.",
+      troca: "Hi! I saw the website and I want a character swap.", motion: "Hi! I saw the website and I want motion graphics for my brand.",
+      app: "Hi! I saw the website and I want a video of my app's screens.", logo: "Hi! I saw the website and I want an animated logo or a sting.",
+      impossivel: "Hi! I saw the website and I have a shot that can't be filmed.", edicao: "Hi! I saw the website and I want to edit a video." },
+    es: { geral: "¡Hola! Vi el sitio de nullvision y quiero hablar sobre un proyecto.",
+      produto: "¡Hola! Vi el sitio y quiero un video para lanzar un producto.", anuncio: "¡Hola! Vi el sitio y quiero un anuncio para redes.",
+      imovel: "¡Hola! Vi el sitio y quiero un video de un proyecto inmobiliario sobre plano.", personagem: "¡Hola! Vi el sitio y quiero crear un personaje o una animación.",
+      troca: "¡Hola! Vi el sitio y quiero un cambio de personaje.", motion: "¡Hola! Vi el sitio y quiero motion para mi marca.",
+      app: "¡Hola! Vi el sitio y quiero un video de las pantallas de mi app.", logo: "¡Hola! Vi el sitio y quiero un logo animado o una cortinilla.",
+      impossivel: "¡Hola! Vi el sitio y tengo una escena que no se puede filmar.", edicao: "¡Hola! Vi el sitio y quiero editar un video." }
+  };
+  const BARRAS_I18N = {
+    en: { trabalhos: ['/work', '9 renders'], edicao: ['/editing', 'raw → edited'], 'por-que': ['/why', 'comparing'], 'como-funciona': ['/process', '3 steps'],
+          identidade: ['/identity', 'compiling'], perguntas: ['/questions', '6 entries'], contato: ['/contact', 'waiting for you'] },
+    es: { trabalhos: ['/trabajos', '9 renders'], edicao: ['/edición', 'bruto → editado'], 'por-que': ['/por-qué', 'comparando'], 'como-funciona': ['/proceso', '3 etapas'],
+          identidade: ['/identidad', 'compilando'], perguntas: ['/preguntas', '6 entradas'], contato: ['/contacto', 'esperándote'] }
+  };
+  const MARCAS_I18N = { en: ['nullvision', 'example_01 · handmade', 'example_02 · natural', 'example_03 · tech'],
+                        es: ['nullvision', 'ejemplo_01 · artesanal', 'ejemplo_02 · natural', 'ejemplo_03 · tech'] };
+  const PT_HTML = new Map(), PT_BARRAS = {};
+  const alvo = el => el.querySelector(':scope > .g-base') || el;
+  document.querySelectorAll('[data-i18n]').forEach(el => PT_HTML.set(el, alvo(el).innerHTML));
+  document.querySelectorAll('.sys').forEach(p => { const id = p.parentElement.parentElement.id; PT_BARRAS[id] = [p.children[1].textContent, p.querySelector('.hide-sm').textContent]; });
+  const MARCAS_PT = MARCAS.slice();
+  let LANG = 'pt';
+  function setLang(lang, salvar) {
+    if (!META[lang]) lang = 'pt';
+    LANG = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      if (el.closest('.g-copy')) return;
+      const html = lang === 'pt' ? PT_HTML.get(el) : I18N[lang][el.dataset.i18n];
+      if (html != null) alvo(el).innerHTML = html;
+    });
+    document.querySelectorAll('.g-copy').forEach(c => c.remove());
+    document.documentElement.lang = META[lang].html;
+    document.title = META[lang].title;
+    document.querySelector('meta[name="description"]').content = META[lang].desc;
+    document.querySelectorAll('[data-wa]').forEach(a => {
+      const chave = a.dataset.wa;
+      let texto = lang === 'pt' ? (WA_TEXTO[chave] || WA_GERAL) : (WA_I18N[lang][chave] || WA_I18N[lang].geral);
+      if (origem) texto += ' (via ' + origem + ')';
+      a.href = 'https://wa.me/' + WA_NUMERO + '?text=' + encodeURIComponent(texto);
+    });
+    document.querySelectorAll('.sys').forEach(p => {
+      const id = p.parentElement.parentElement.id, b = lang === 'pt' ? PT_BARRAS[id] : (BARRAS_I18N[lang][id] || PT_BARRAS[id]);
+      if (b) { p.children[1].textContent = b[0]; p.querySelector('.hide-sm').textContent = b[1]; }
+    });
+    MARCAS.splice(0, MARCAS.length, ...(lang === 'pt' ? MARCAS_PT : MARCAS_I18N[lang]));
+    document.querySelectorAll('.lang-btn').forEach(bt => bt.setAttribute('aria-pressed', String(bt.dataset.lang === lang)));
+    if (salvar) { try { localStorage.setItem('nv_lang', lang); } catch (e) {} track('ViewContent', { content_name: 'idioma_' + lang }); }
+  }
+  document.querySelectorAll('.lang-btn').forEach(bt => bt.addEventListener('click', () => setLang(bt.dataset.lang, true)));
+  (function () {
+    const q = new URLSearchParams(location.search).get('lang');
+    let salvo = null; try { salvo = localStorage.getItem('nv_lang'); } catch (e) {}
+    const nav = (navigator.language || 'pt').toLowerCase();
+    const auto = nav.startsWith('pt') ? 'pt' : nav.startsWith('es') ? 'es' : 'en';
+    const l = (q && META[q]) ? q : (salvo && META[salvo]) ? salvo : auto;
+    if (l !== 'pt') setLang(l, false);
+  })();
 </script>
 </body>
 </html>
