@@ -1620,7 +1620,7 @@
     });
     document.querySelectorAll('[data-lsrc]').forEach(v => {
       const novo = v.dataset.lsrc + '-' + lang;
-      if (!v.getAttribute('src').startsWith(novo)) { v.pause(); v.controls = false; v.parentElement.classList.remove('tocando'); v.setAttribute('src', novo + '.mp4'); v.setAttribute('poster', novo + '.jpg'); }
+      if (!v.getAttribute('src').startsWith(novo)) { v.pause(); v.controls = false; v.parentElement.classList.remove('tocando'); v.setAttribute('src', novo + '.mp4'); if (v.hasAttribute('data-poster')) v.dataset.poster = novo + '.jpg'; else v.setAttribute('poster', novo + '.jpg'); }
     });
     document.querySelectorAll('[data-lhref]').forEach(a => { a.href = a.dataset.lhref + '?lang=' + lang; });
     document.querySelectorAll('.sys').forEach(p => {
