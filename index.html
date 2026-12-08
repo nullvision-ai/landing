@@ -28,7 +28,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='23' fill='none' stroke='%23c0392b' stroke-width='7'/%3E%3Ccircle cx='28' cy='28' r='8' fill='%23c0392b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&family=DM+Serif+Display&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
 <!-- Meta Pixel: conta visitas (PageView) e cliques de contato (Contact). -->
 <script>
@@ -1547,6 +1547,13 @@
 
   // Identidade: as mesmas peças trocam de marca, com um glitch na troca.
   const demo = document.getElementById('brandDemo');
+  // fontes das marcas de exemplo: só baixam quando a demo de identidade chega perto da tela
+  const fontesDemo = () => { if (document.getElementById('fontesDemo')) return; const l = document.createElement('link'); l.id = 'fontesDemo'; l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@600;800&display=swap'; document.head.appendChild(l); };
+  if (demo && 'IntersectionObserver' in window) {
+    const iof = new IntersectionObserver(([e]) => { if (e.isIntersecting) { fontesDemo(); iof.disconnect(); } }, { rootMargin: '800px 0px' });
+    iof.observe(demo);
+  } else if (demo) fontesDemo();
   const nome = document.getElementById('brandName');
   const MARCAS = ['nullvision', 'exemplo_01 · artesanal', 'exemplo_02 · natural', 'exemplo_03 · tech'];
   if (demo && !reduzir && 'IntersectionObserver' in window) {
