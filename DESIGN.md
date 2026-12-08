@@ -25,6 +25,12 @@ Regras:
 - Texto branco sobre botão vermelho: 5,4:1.
 - Vermelho é acento, uma vez por bloco. Nada de gradiente, roxo ou cor fora desta tabela.
 
+Exceções registradas (fora da tabela, de propósito):
+- `#9a9a9a` no subtítulo do topo (`.hero-sub`, 7,0:1): um degrau mais claro que `--muted` só ali.
+- `#0b141a` atrás dos prints de WhatsApp nos depoimentos: é o fundo do próprio WhatsApp.
+- Bordas e traços `#2a2a2a`, `#333`, `#3a3a3a`, `#555`: hairlines e hover, nunca texto.
+- Demo de identidade: cada marca de exemplo tem as suas cores (`--b-*`). Texto sobre o acento usa `--b-on`, escolhido pelo contraste (mínimo 4,5:1).
+
 ## Tipografia
 
 - **Poppins** (`--sans`): títulos, texto e botão principal.
@@ -38,7 +44,7 @@ Escala de títulos, com função fixa:
 | Hero | `.hero h1` | `clamp(36px, 7vw, 76px)` | 500, com a segunda linha em 800 |
 | Fecho | `.final h2` | `clamp(32px, 6vw, 60px)` | 600 |
 | Seção | `.sec-head h2` | `clamp(28px, 4.4vw, 44px)` | 600 |
-| Card | `.need h3` | `21px` | 600 |
+| Card | `.need h3`, `.vit h3`, `.step h3` | `21px` | 600 |
 
 Texto: subtítulo de seção `16px` em `--muted`; descrição de card `14px` em `--muted`.
 Rótulo (`.label`): mono `11px`, `letter-spacing .12em`, em `--dim`, com `//` ou `◉` em vermelho.
@@ -49,7 +55,7 @@ Tag sobre vídeo (`.tag`): mono `10px`, fundo `rgba(10,10,10,.72)`, raio `4px`.
 - Conteúdo: `max-width 1120px`, margem lateral `40px` (`16px` até 640 px de largura).
 - Seção: `96px` em cima e embaixo (`64px` no celular), separada por hairline.
 - Cabeçalho de seção: rótulo → `16px` → título → `16px` → texto → `48px` (`32px` no celular) até o conteúdo.
-- Grade de cards: `12px` a `14px` entre cards.
+- Grade de cards: `14px` entre cards (needs, vitrine, imobiliário, depoimentos, passos; `12px` no carrossel do celular).
 - Corpo do card: `22px` de padding, `8px` entre título e texto.
 
 ## Botões
@@ -65,7 +71,7 @@ Todo botão de contato é um `<a data-wa>` com `href` direto para `wa.me` (funci
 
 ## Cards
 
-- `.need`: fundo `--surface`, borda `1px --line`, raio `16px`; no hover, borda `#3a3a3a`.
+- `.need`, `.vit` e `.prova`: fundo `--surface`, borda `1px --line`, raio `16px`; no hover (`.need`), borda `#3a3a3a`.
 - Mídia em cima (`aspect-ratio 4/5`, vídeo `object-fit: cover`), corpo embaixo.
 - Título do card diz **o que é** (ex.: "maquete 3D navegável", "comercial de bebida"), não frase de efeito.
   Descrição em uma ou duas frases, de tamanho parecido entre cards da mesma grade.
