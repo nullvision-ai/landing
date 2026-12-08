@@ -243,6 +243,7 @@
 
   /* O QUE VOCÊ PRECISA */
   .needs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (min-width: 961px) { .needs.tema-mais { grid-template-columns: repeat(4, 1fr); } }
   .need {
     background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
     overflow: hidden; display: flex; flex-direction: column;
@@ -926,14 +927,6 @@
       </div>
       <p class="label swipe-hint" data-i18n="swipe">arraste para o lado →</p>
       <div class="needs tema-mais">
-        <article class="need">
-          <div class="media"><span class="tag" data-i18n="tg_2"><span class="dot">◉</span> render_02 · produto</span><video data-src="assets/v/need-produto.mp4" poster="assets/v/need-produto.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-          <div class="need-body">
-            <h3 data-i18n="n2h">lançar um produto</h3>
-            <p data-i18n="n2p">o produto em cena com textura, luz e movimento de comercial, mesmo antes da primeira foto.</p>
-            <a class="need-link" data-wa="produto" href="https://wa.me/5511984111761?text=Oi%21%20Vi%20o%20site%20e%20quero%20um%20v%C3%ADdeo%20para%20lan%C3%A7ar%20um%20produto." target="_blank" rel="noopener" data-i18n="quero" aria-label="quero algo assim: lançar um produto — falar no WhatsApp">quero algo assim <span>→</span></a>
-          </div>
-        </article>
         <article class="need">
           <div class="media"><span class="tag" data-i18n="tg_3"><span class="dot">◉</span> render_03 · anúncio</span><video data-src="assets/v/need-anuncio.mp4" poster="assets/v/need-anuncio.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
           <div class="need-body">
