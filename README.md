@@ -25,11 +25,11 @@ anexam a origem à mensagem do WhatsApp.
 | Arquivo | O que é |
 |---|---|
 | `index.html` | a página inteira (HTML, CSS e JS, sem build) |
-| `assets/v/` | trechos curtos do portfólio, sem áudio, ~5 MB no total, com um `.jpg` de capa cada |
+| `assets/v/` | vídeos da página (~69 MB no total), cada um com um `.jpg` de capa. Rolando até o fim, a página baixa ~26 MB de vídeo e ~1 MB de capas; os filmes do imobiliário e o vídeo inteiro da edição só baixam no clique |
 | `og-image.png` | imagem de prévia (1200×630) ao compartilhar o link |
 
-Os vídeos só carregam quando aparecem na tela. Para trocar um trecho, gere um MP4 novo com o mesmo
-nome (topo: 432×768; cards: 480×600; H.264, CRF 30, sem áudio, `+faststart`) e a capa `.jpg`.
+Vídeos e capas só carregam quando chegam perto da tela. Para trocar um vídeo, gere um MP4 novo com o mesmo
+nome (H.264, `+faststart`, até 720p; cards sem áudio) e a capa `.jpg`. Cores, tamanhos e espaçamentos: `DESIGN.md`.
 
 O código que corre ao fundo do topo, nas margens e no fecho é o código real do filme
 "tudo começa com uma ideia" (`motion-testes/nullvision-ideia/film/index.html`).
