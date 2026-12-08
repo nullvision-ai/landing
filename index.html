@@ -1313,7 +1313,12 @@
   };
 
   // origem da visita (?utm_source=...), anexada à mensagem para sabermos de onde veio
-  const origem = new URLSearchParams(location.search).get('utm_source');
+  // fica guardada na aba: se a pessoa recarregar ou trocar de idioma, a origem não se perde
+  const origem = (() => { try {
+    const q = new URLSearchParams(location.search).get('utm_source');
+    if (q) sessionStorage.setItem('nv_origem', q);
+    return q || sessionStorage.getItem('nv_origem');
+  } catch (e) { return new URLSearchParams(location.search).get('utm_source'); } })();
   const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function track(evento, dados) {
@@ -1328,7 +1333,7 @@
     a.href = 'https://wa.me/' + WA_NUMERO + '?text=' + encodeURIComponent(texto);
     a.target = '_blank';
     a.rel = 'noopener';
-    a.addEventListener('click', () => track('Contact', { content_name: chave, method: 'whatsapp' }));
+    a.addEventListener('click', () => track('Contact', { content_name: chave, method: 'whatsapp', origem: origem || 'direto' }));
   });
   document.querySelectorAll('.som').forEach(b => b.addEventListener('click', e => {
     e.stopPropagation();
