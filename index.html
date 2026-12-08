@@ -1389,9 +1389,9 @@
         if (isIntersecting) {
           if (!v.src) {
             v.src = v.dataset.src;
-            v.addEventListener('playing', () => setTimeout(() => m.classList.add('ready'), 280), { once: true });
+            v.addEventListener('playing', () => setTimeout(() => m && m.classList.add('ready'), 280), { once: true });
           }
-          v.play().catch(() => m.classList.add('ready'));
+          v.play().catch(() => m && m.classList.add('ready'));
         } else {
           v.pause();
         }
