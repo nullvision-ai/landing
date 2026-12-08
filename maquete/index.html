@@ -22,7 +22,8 @@
   /* topo */
   #top { top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:flex-start; padding:22px 26px;
          background:linear-gradient(rgba(10,10,10,.55), rgba(10,10,10,0)); }
-  .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:17px; letter-spacing:.01em; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:17px; letter-spacing:.01em;
+           background:rgba(10,10,10,.62); padding:8px 14px 8px 10px; border-radius:999px; backdrop-filter:blur(8px); }
   .brand svg { width:24px; height:24px; }
   .brand span b { color:var(--signal); font-weight:600; }
   .meta { font-family:var(--mono); font-size:11px; color:var(--film); text-align:right; line-height:1.7; opacity:.9; }
@@ -58,7 +59,8 @@
   .tag.dim { font-size:10px; padding:2px 6px; color:#f3efe8; background:rgba(192,57,43,.9); border-color:transparent; }
   .hidden-tags .tag { opacity:0 !important; }
 
-  #hint { right:26px; bottom:112px; font-family:var(--mono); font-size:11px; color:#bbb; text-align:right; line-height:1.6; opacity:.85; }
+  #hint { right:26px; bottom:112px; font-family:var(--mono); font-size:11px; color:#d6d1c8; text-align:right; line-height:1.6;
+          background:rgba(10,10,10,.62); padding:8px 12px; border-radius:6px; backdrop-filter:blur(8px); }
   #loading { position:fixed; inset:0; z-index:9; background:var(--void); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:13px; transition:opacity .6s; }
   #loading.out { opacity:0; pointer-events:none; }
   #loading span b { color:var(--signal); }
@@ -68,7 +70,9 @@
     .meta { font-size:10px; }
     #caption { left:18px; bottom:132px; }
     #hint { display:none; }
-    .btn { padding:9px 12px; font-size:11px; }
+    .btn { padding:9px 12px; font-size:11px; min-height:44px; flex:0 0 auto; white-space:nowrap; }
+    #controls { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+    #controls::-webkit-scrollbar { display:none; }
   }
   body.clean .ui, body.clean #loading, body.clean .info, body.clean .tag.lot { display:none !important; }
   /* ficha do ambiente */
