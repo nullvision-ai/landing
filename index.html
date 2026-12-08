@@ -44,9 +44,10 @@
     --surface: #111;
     --ink: #e8e4dc;
     --muted: #888;
-    --dim: #555;
+    --dim: #7d7d7d;
     --line: #1e1e1e;
     --signal: #c0392b;
+    --signal-txt: #e74c3c;
     --mono: 'Space Mono', ui-monospace, monospace;
     --sans: 'Poppins', Arial, sans-serif;
   }
@@ -328,7 +329,7 @@
   /* COMO FUNCIONA */
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .step { border-top: 1px solid #2a2a2a; padding-top: 22px; }
-  .step .label { color: var(--signal); margin-bottom: 14px; }
+  .step .label { color: var(--signal-txt); margin-bottom: 14px; }
   .step h3 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
   .step p { color: var(--muted); font-size: 14.5px; }
   @media (max-width: 760px) { .steps { grid-template-columns: 1fr; gap: 32px; } }
@@ -453,7 +454,7 @@
     display: flex; align-items: center; gap: 12px; margin-bottom: 44px;
     font-family: var(--mono); font-size: 11px; color: #6a6a6a; white-space: nowrap;
   }
-  .sys .addr { color: var(--signal); }
+  .sys .addr { color: var(--signal-txt); }
   .sys .fill { flex: 1; height: 1px; background: repeating-linear-gradient(90deg, #2a2a2a 0 4px, transparent 4px 8px); }
   .sys .ok { color: #777; }
   .sys .ok b { color: var(--ink); font-weight: 400; }
@@ -468,9 +469,9 @@
 
   /* passos e perguntas com cara de terminal */
   .step .label .bar { color: #2e2e2e; margin-left: 8px; letter-spacing: 0; }
-  .step .label .bar b { color: var(--signal); font-weight: 400; }
+  .step .label .bar b { color: var(--signal-txt); font-weight: 400; }
   .faq summary::before { content: '>'; font-family: var(--mono); color: var(--signal); margin-right: 12px; font-size: 14px; }
-  .faq details[open] summary { color: var(--signal); }
+  .faq details[open] summary { color: var(--signal-txt); }
   .faq details[open] p::after { content: ''; display: inline-block; width: .55em; height: 1em; background: var(--signal); vertical-align: -0.15em; margin-left: 4px; animation: blink 1s steps(1) infinite; }
 
   /* fecho com o mesmo código correndo atrás */
